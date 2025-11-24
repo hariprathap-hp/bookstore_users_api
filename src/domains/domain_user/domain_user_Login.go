@@ -15,7 +15,7 @@ func (user *LoginUser) Validate() *errors.RestErr {
 	if strings.TrimSpace(strings.ToLower(user.Email)) == "" {
 		return errors.NewHTTPBadRequestError("email can not be empty")
 	}
-	if strings.TrimSpace(strings.ToLower(user.Password)) == "" {
+	if strings.TrimSpace(user.Password) == "" {
 		return errors.NewHTTPBadRequestError("password can not be empty")
 	}
 	return nil
